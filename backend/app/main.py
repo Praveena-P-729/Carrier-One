@@ -31,9 +31,19 @@ app = FastAPI(
 )
 
 # CORS Middleware configuration
+cors_origins = list(
+    dict.fromkeys(
+        [
+            *settings.ALLOWED_ORIGINS,
+            "https://carrier1.web.app",
+            "https://carrier1.firebaseapp.com",
+        ]
+    )
+)
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=settings.ALLOWED_ORIGINS,
+    allow_origins=cors_origins,
+    allow_origin_regex=r"^https?://(localhost|127\.0\.0\.1)(:\d+)?$",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
