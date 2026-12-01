@@ -1,0 +1,331 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  body {
+    background-color: #F7F6F2;
+    color: #252B32;
+    font-family: 'DM Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Headings with clear hierarchy and medium/semibold weight */
+  h1, h2, h3, h4, h5, h6 {
+    color: #243447;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+}
+
+@layer components {
+  /* ==========================================================================
+     HANDCRAFTED CARDS (12px border radius, 20px padding, 1px solid #E7E5DF)
+     ========================================================================== */
+  .co-card, .card-base {
+    background-color: #FFFFFF;
+    border: 1px solid #E7E5DF;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 1px 3px 0 rgba(36, 52, 71, 0.02);
+    transition: all 0.18s ease;
+  }
+
+  .co-card-interactive, .co-card-hover {
+    background-color: #FFFFFF;
+    border: 1px solid #E7E5DF;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 1px 3px 0 rgba(36, 52, 71, 0.02);
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .co-card-interactive:hover, .co-card-hover:hover {
+    border-color: #39796F;
+    box-shadow: 0 4px 12px -2px rgba(36, 52, 71, 0.05);
+    transform: translateY(-1px);
+  }
+
+  /* Dashboard Statistic Card */
+  .co-card-stat {
+    background-color: #FFFFFF;
+    border: 1px solid #E7E5DF;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 1px 3px 0 rgba(36, 52, 71, 0.02);
+  }
+
+  /* ==========================================================================
+     HANDCRAFTED BUTTONS (8px border radius, 42-46px height, 18-22px padding)
+     ========================================================================== */
+  
+  /* Primary Button: Deep Navy #243447, White text, 8px radius, ~42px height */
+  .co-btn-primary, .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    height: 42px;
+    min-height: 42px;
+    padding: 0 20px;
+    background-color: #243447;
+    color: #FFFFFF;
+    font-size: 0.875rem;
+    font-weight: 600;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, transform 0.1s ease;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .co-btn-primary:hover:not(:disabled), .btn-primary:hover:not(:disabled) {
+    background-color: #1D2A3A;
+  }
+  .co-btn-primary:active:not(:disabled), .btn-primary:active:not(:disabled) {
+    transform: scale(0.99);
+  }
+  .co-btn-primary:focus-visible, .btn-primary:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4px rgba(57, 121, 111, 0.4);
+  }
+  .co-btn-primary:disabled, .btn-primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* Secondary Button: White bg, thin light-grey border #E7E5DF, dark charcoal text #252B32 */
+  .co-btn-secondary, .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    height: 42px;
+    min-height: 42px;
+    padding: 0 20px;
+    background-color: #FFFFFF;
+    color: #252B32;
+    font-size: 0.875rem;
+    font-weight: 600;
+    border-radius: 8px;
+    border: 1px solid #E7E5DF;
+    transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, transform 0.1s ease;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .co-btn-secondary:hover:not(:disabled), .btn-secondary:hover:not(:disabled) {
+    background-color: #F7F6F2;
+    border-color: #D0CFC9;
+  }
+  .co-btn-secondary:active:not(:disabled), .btn-secondary:active:not(:disabled) {
+    transform: scale(0.99);
+  }
+  .co-btn-secondary:focus-visible, .btn-secondary:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4px rgba(57, 121, 111, 0.4);
+  }
+  .co-btn-secondary:disabled, .btn-secondary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* Outline Button: Transparent bg, navy border, navy text */
+  .co-btn-outline, .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    height: 42px;
+    min-height: 42px;
+    padding: 0 20px;
+    background-color: transparent;
+    color: #243447;
+    font-size: 0.875rem;
+    font-weight: 600;
+    border-radius: 8px;
+    border: 1px solid #243447;
+    transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, transform 0.1s ease;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .co-btn-outline:hover:not(:disabled), .btn-outline:hover:not(:disabled) {
+    background-color: rgba(36, 52, 71, 0.05);
+  }
+  .co-btn-outline:active:not(:disabled), .btn-outline:active:not(:disabled) {
+    transform: scale(0.99);
+  }
+  .co-btn-outline:focus-visible, .btn-outline:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4px rgba(36, 52, 71, 0.3);
+  }
+  .co-btn-outline:disabled, .btn-outline:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* Text Button: No background, no borders, muted teal #39796F */
+  .co-btn-text, .btn-text {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    background: transparent;
+    border: none;
+    padding: 0;
+    color: #39796F;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: color 0.15s ease;
+  }
+  .co-btn-text:hover, .btn-text:hover {
+    color: #2D6159;
+    text-decoration: underline;
+  }
+  .co-btn-text:focus-visible, .btn-text:focus-visible {
+    outline: none;
+    text-decoration: underline;
+  }
+
+  /* Icon Button: Circular only for notifications, bookmarks, profile controls */
+  .co-btn-icon, .btn-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 9999px;
+    background-color: transparent;
+    color: #737B83;
+    border: 1px solid transparent;
+    transition: all 0.15s ease;
+    cursor: pointer;
+  }
+  .co-btn-icon:hover, .btn-icon:hover {
+    color: #252B32;
+    background-color: #F7F6F2;
+    border-color: #E7E5DF;
+  }
+  .co-btn-icon:focus-visible, .btn-icon:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4px rgba(57, 121, 111, 0.3);
+  }
+
+  /* Teal Accent Action Button (e.g. for filters/tags) */
+  .co-btn-teal {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    height: 42px;
+    min-height: 42px;
+    padding: 0 20px;
+    background-color: #39796F;
+    color: #FFFFFF;
+    font-size: 0.875rem;
+    font-weight: 600;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    transition: background-color 0.15s ease, transform 0.1s ease;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .co-btn-teal:hover:not(:disabled) {
+    background-color: #2F645C;
+  }
+
+  /* Compact button variant for tables and card footers (height: 36px, padding: 0 14px) */
+  .co-btn-sm {
+    height: 36px;
+    min-height: 36px;
+    padding: 0 14px;
+    font-size: 0.8125rem;
+    border-radius: 8px;
+  }
+
+  /* ==========================================================================
+     HANDCRAFTED INPUT FIELDS (8px border radius, 1px solid #E7E5DF)
+     ========================================================================== */
+  .co-input {
+    width: 100%;
+    height: 42px;
+    background-color: #FFFFFF;
+    border: 1px solid #E7E5DF;
+    border-radius: 8px;
+    padding: 0 14px;
+    font-size: 0.875rem;
+    color: #252B32;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .co-input:focus {
+    outline: none;
+    border-color: #39796F;
+    box-shadow: 0 0 0 3px rgba(57, 121, 111, 0.12);
+  }
+  .co-input::placeholder {
+    color: #737B83;
+  }
+
+  /* ==========================================================================
+     HANDCRAFTED BADGES (Clear, small, no oversized decorative blobs)
+     ========================================================================== */
+  .co-badge-teal {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    background-color: #F0F7F6;
+    color: #39796F;
+    border: 1px solid #DCEEED;
+    padding: 0.15rem 0.5rem;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+  .co-badge-terracotta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    background-color: #FAF3F0;
+    color: #C27357;
+    border: 1px solid #F5E5DF;
+    padding: 0.15rem 0.5rem;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+  .co-badge-neutral {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    background-color: #F7F6F2;
+    color: #737B83;
+    border: 1px solid #E7E5DF;
+    padding: 0.15rem 0.5rem;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #E7E5DF;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: #C3CFDD;
+}

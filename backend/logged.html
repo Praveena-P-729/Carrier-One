@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CareerOne – Google Sign-In Verified</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        background-color: #f7f6f2;
+        color: #252b32;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+      }
+      .card {
+        background: #ffffff;
+        border: 1px solid #e7e5df;
+        border-radius: 12px;
+        padding: 28px;
+        max-width: 460px;
+        width: 100%;
+        box-shadow: 0 1px 3px rgba(36, 52, 71, 0.04);
+      }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 10px;
+        border-radius: 6px;
+        background: #f0f7f6;
+        border: 1px solid #dceedd;
+        color: #39796f;
+        font-size: 12px;
+        font-weight: 600;
+        margin-bottom: 14px;
+      }
+      h1 {
+        font-size: 20px;
+        font-weight: 700;
+        color: #243447;
+        margin-bottom: 6px;
+      }
+      .subtitle {
+        font-size: 13px;
+        color: #737b83;
+        line-height: 1.5;
+        margin-bottom: 20px;
+      }
+      .profile-box {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 16px;
+        background: #f7f6f2;
+        border: 1px solid #e7e5df;
+        border-radius: 10px;
+        margin-bottom: 20px;
+      }
+      .avatar {
+        width: 48px;
+        height: 48px;
+        border-radius: 9999px;
+        background: #243447;
+        color: #ffffff;
+        font-weight: 700;
+        font-size: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        object-fit: cover;
+        flex-shrink: 0;
+      }
+      .meta-name {
+        font-size: 15px;
+        font-weight: 600;
+        color: #243447;
+      }
+      .meta-email {
+        font-size: 13px;
+        color: #39796f;
+        margin-top: 2px;
+      }
+      .meta-uid {
+        font-size: 11px;
+        color: #737b83;
+        margin-top: 4px;
+        word-break: break-all;
+      }
+      .actions {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .btn {
+        height: 42px;
+        padding: 0 20px;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        cursor: pointer;
+        border: none;
+        transition: background-color 0.15s ease;
+      }
+      .btn-primary {
+        background: #243447;
+        color: #ffffff;
+      }
+      .btn-primary:hover {
+        background: #1d2a3a;
+      }
+      .btn-secondary {
+        background: #ffffff;
+        color: #252b32;
+        border: 1px solid #e7e5df;
+      }
+      .btn-secondary:hover {
+        background: #f7f6f2;
+      }
+      .status-text {
+        font-size: 12px;
+        color: #737b83;
+        text-align: center;
+        margin-top: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <div class="badge" id="auth-badge">Firebase Google Authentication</div>
+      <h1 id="heading">Verifying Google Session...</h1>
+      <p class="subtitle" id="subtitle">
+        Checking your Firebase authentication status with CareerOne.
+      </p>
+
+      <div class="profile-box" id="profile-box" style="display: none">
+        <img id="user-photo" class="avatar" alt="Profile" style="display: none" />
+        <div id="user-initial" class="avatar">C</div>
+        <div>
+          <div class="meta-name" id="user-name">Google User</div>
+          <div class="meta-email" id="user-email"></div>
+          <div class="meta-uid" id="user-uid"></div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <a href="/student/dashboard" class="btn btn-primary" id="continue-btn">
+          Continue to Student Dashboard
+        </a>
+        <a href="/recruiter/dashboard" class="btn btn-secondary">
+          Continue to Hiring Team Dashboard
+        </a>
+        <button type="button" class="btn btn-secondary" id="signout-btn" style="display: none">
+          Sign Out of Google
+        </button>
+        <a href="/student/login" class="btn btn-secondary" id="login-btn" style="display: none">
+          Go to Sign In Page
+        </a>
+      </div>
+
+      <p class="status-text" id="status-text">Protected by Firebase OAuth 2.0 &amp; CareerOne</p>
+    </div>
+
+    <script type="module" src="/main.js"></script>
+    <script type="module">
+      function renderUser(user) {
+        const badge = document.getElementById('auth-badge');
+        const heading = document.getElementById('heading');
+        const subtitle = document.getElementById('subtitle');
+        const profileBox = document.getElementById('profile-box');
+        const userPhoto = document.getElementById('user-photo');
+        const userInitial = document.getElementById('user-initial');
+        const userName = document.getElementById('user-name');
+        const userEmail = document.getElementById('user-email');
+        const userUid = document.getElementById('user-uid');
+        const signoutBtn = document.getElementById('signout-btn');
+        const loginBtn = document.getElementById('login-btn');
+
+        if (user && user.email) {
+          badge.textContent = 'Google Email Verified';
+          heading.textContent = 'Signed in with Google';
+          subtitle.textContent =
+            'Your Google email has been authenticated via Firebase. You can now continue into CareerOne.';
+          profileBox.style.display = 'flex';
+          userName.textContent = user.displayName || user.email.split('@')[0];
+          userEmail.textContent = user.email;
+          userUid.textContent = 'Firebase UID: ' + (user.uid || 'verified');
+
+          if (user.photoURL) {
+            userPhoto.src = user.photoURL;
+            userPhoto.style.display = 'block';
+            userInitial.style.display = 'none';
+          } else {
+            userInitial.textContent = (user.displayName || user.email)[0].toUpperCase();
+            userPhoto.style.display = 'none';
+            userInitial.style.display = 'flex';
+          }
+          signoutBtn.style.display = 'inline-flex';
+          loginBtn.style.display = 'none';
+        } else {
+          badge.textContent = 'No Active Google Session';
+          heading.textContent = 'Not Signed In';
+          subtitle.textContent =
+            'Please sign in with Google on the CareerOne login page to view your verified session.';
+          profileBox.style.display = 'none';
+          signoutBtn.style.display = 'none';
+          loginBtn.style.display = 'inline-flex';
+        }
+      }
+
+      // Wait briefly for main.js module to attach window.careeroneFirebase
+      const waitForFirebase = setInterval(() => {
+        if (window.careeroneFirebase) {
+          clearInterval(waitForFirebase);
+          window.careeroneFirebase.onAuthStateChanged((user) => {
+            if (user) {
+              renderUser(user);
+            } else {
+              try {
+                const cached = JSON.parse(sessionStorage.getItem('careerone_firebase_user') || 'null');
+                renderUser(cached);
+              } catch {
+                renderUser(null);
+              }
+            }
+          });
+
+          document.getElementById('signout-btn').addEventListener('click', async () => {
+            await window.careeroneFirebase.signOutFirebase();
+            renderUser(null);
+          });
+        }
+      }, 50);
+    </script>
+  </body>
+</html>
